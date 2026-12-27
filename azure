@@ -2,4 +2,35 @@ Microsoft Azure is a public cloud computing platform offering 200+ services—sp
 networking, databases, and AI—across more than 60 global regions (including India regions such as Central
 India, South India, and West India). Originally launched in 2010 as Windows Azure and rebranded in 2014, it lets teams run Windows, Linux, and open-source workloads without buying physical servers.
 
-hello added new text
+
+
+
+Feature	git merge	git rebase
+How it works	Joins two branches together by creating a new merge commit on your target branch.	Replays your branch's commits one by one on top of the target branch's latest commit.
+Commit history	Preserves exact chronological history, showing where branches split and joined.	Creates a clean, linear history as if you started working from the latest code.
+Commit IDs	Keeps existing commit IDs unchanged.	Rewrites commit history, generating new commit IDs.
+Safety on shared branches	Safe to use on public/shared branches (like main or master).	Unsafe on shared branches if already pushed, because rewriting history disrupts teammates.
+
+Key DifferencesExport to Sheets
+
+Which One Should You Choose?
+
+I recommend using git merge when combining finished work into shared branches like main or master, and git rebase to update your own local feature branch with the latest changes from main before opening a pull request.
+• Choose git merge if you want an exact, non-destructive audit trail of when branches were combined, or if multiple people are actively pushing to the same branch.
+• Choose git rebase if you want a tidy, straight-line commit log on your local branch without extra "Merge branch..." commits cluttering the history.
+
+Quick Command Example
+
+Assuming you are on a feature branch (e.g., feature-login) and want to bring in updates from main:
+• Merge approach:bash
+git checkout feature-login
+git merge main
+Use code with caution.
+• Rebase approach:bash
+git checkout feature-login
+git rebase main
+Use code with caution.
+Would you like to see:
+A step-by-step visual diagram of how the commit trees look after each command?How to resolve conflicts when a rebase pauses mid-way?
+Try without personalization
+
